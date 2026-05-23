@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>LiquidTimer Icon · 1024</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #icon { width: 1024px; height: 1024px; }
+</style>
+</head>
+<body>
+<div id="icon">
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- macOS squircle clip path (continuous corner) -->
+    <clipPath id="squircle">
+      <path d="M0,512 C0,112.64 112.64,0 512,0 S1024,112.64 1024,512 911.36,1024 512,1024 112.64,911.36 0,512"/>
+    </clipPath>
+
+    <!-- Background — soft warm white-pink -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff5f0"/>
+    </linearGradient>
+
+    <!-- Liquid droplet face -->
+    <linearGradient id="drop" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0"    stop-color="#ffb273"/>
+      <stop offset="0.55" stop-color="#ff7ea0"/>
+      <stop offset="1"    stop-color="#ff5d8f"/>
+    </linearGradient>
+
+    <!-- Specular highlight overlay on the droplet -->
+    <radialGradient id="spec" cx="0.45" cy="0.2" r="0.55">
+      <stop offset="0"    stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5"  stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1"    stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom inner warm glow -->
+    <radialGradient id="warm" cx="0.5" cy="0.95" r="0.6">
+      <stop offset="0"   stop-color="#c41a5a" stop-opacity="0.35"/>
+      <stop offset="0.7" stop-color="#c41a5a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Drop shadow under droplet -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+      <feOffset dx="0" dy="32" result="off"/>
+      <feFlood flood-color="#ff5d8f" flood-opacity="0.5"/>
+      <feComposite in2="off" operator="in" result="s1"/>
+
+      <feGaussianBlur in="SourceAlpha" stdDeviation="40"/>
+      <feOffset dx="0" dy="56" result="off2"/>
+      <feFlood flood-color="#ff8a4c" flood-opacity="0.35"/>
+      <feComposite in2="off2" operator="in" result="s2"/>
+
+      <feMerge>
+        <feMergeNode in="s2"/>
+        <feMergeNode in="s1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- White-stroke soft glow -->
+    <filter id="handGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2" result="o"/>
+      <feFlood flood-color="#c41a5a" flood-opacity="0.4"/>
+      <feComposite in2="o" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <!-- Background -->
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+
+    <!-- Tick marks at 12 / 3 / 6 / 9 -->
+    <g fill="#ffd0d8">
+      <rect x="500" y="120"  width="24" height="56" rx="12"/>
+      <rect x="848" y="500"  width="56" height="24" rx="12"/>
+      <rect x="500" y="848"  width="24" height="56" rx="12"/>
+      <rect x="120" y="500"  width="56" height="24" rx="12"/>
+    </g>
+
+    <!-- Droplet face -->
+    <g filter="url(#dropShadow)">
+      <circle cx="512" cy="512" r="328" fill="url(#drop)"/>
+      <circle cx="512" cy="512" r="328" fill="url(#warm)"/>
+      <circle cx="512" cy="512" r="328" fill="url(#spec)"/>
+    </g>
+
+    <!-- Inset top hairline highlight on the droplet (a thin arc near the top) -->
+    <path d="M 256 380 A 328 328 0 0 1 768 380"
+          fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"
+          transform="translate(0,4)"/>
+
+    <!-- Progress arc from 12 o'clock, 30° (= 5 minutes of 60) -->
+    <path d="M 512 184 A 328 328 0 0 1 676 228"
+          fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="32"
+          stroke-linecap="round"
+          filter="url(#handGlow)"/>
+
+    <!-- Minute hand pointing to "5" position (150° from 12) -->
+    <g filter="url(#handGlow)">
+      <line x1="512" y1="512" x2="676" y2="328"
+            stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="512" cy="512" r="26" fill="#ffffff"/>
+      <circle cx="512" cy="512" r="10" fill="#ff5d8f"/>
+    </g>
+  </g>
+</svg>
+</div>
+</body>
+</html>
